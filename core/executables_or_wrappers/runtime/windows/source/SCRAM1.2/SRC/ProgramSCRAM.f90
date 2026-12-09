@@ -54,6 +54,12 @@ PROGRAM SCRAM
 
   ! Initialisation: discretization and distribution  
   call getarg(1, configuration_file)!obtain the path of configuration file
+  ! The core writes every output file under RESULT/. The GUI creates that folder
+  ! before launching, but a bare command-line run does not, and then the first
+  ! OPEN in read_discretization aborts with "Fortran runtime error: Cannot open
+  ! file 'RESULT/report.txt'". Create it here so the executable also works when
+  ! started directly from a console (Windows cmd.exe and POSIX shells).
+  call coeff_make_dir('RESULT')
   call coeff_bootstrap_mode()
   call read_discretization(configuration_file)!Read user configuration and initialization data
   call coeff_boxmodel_init()
